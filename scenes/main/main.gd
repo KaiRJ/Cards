@@ -25,11 +25,9 @@ func _ready() -> void:
 	# set up TurnManager and randomise starting player
 	turn_manager.new_current_player.connect(set_label) # label for testing
 	turn_manager.players = GameData.players.keys()
-	turn_manager.this_player_id = GameData.this_player_id
 	turn_manager.randomise_turn()
 
 	# deal cards to each player
-	# TODO move to Hand scene, or game manager?
 	for id: int in GameData.players.keys():
 		for _i: int in range(9):
 			deck.deal_card(id, true)

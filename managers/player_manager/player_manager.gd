@@ -1,3 +1,4 @@
+@icon("res://addons/at-icons/node/head_with_gear.svg")
 class_name PlayerManager
 extends Node
 ## TODO

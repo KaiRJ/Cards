@@ -1,8 +1,10 @@
+@icon ("res://addons/at-icons/control/playing_card.svg")
 class_name Card
 extends PanelContainer
 ## This scene contains all the functionality of individual cards.
 ##
 
+## Signal that this card has been selected.
 signal card_selected(card: Card)
 
 enum Suit {
@@ -32,12 +34,12 @@ var suit: Suit:
 var value: int:
 	get: return value
 
-@onready var face: TextureRect = %Face
-@onready var button: Button = %Button
+@onready var _face: TextureRect = %Face
+@onready var _button: Button = %Button
 
 
 func _ready() -> void:
-	button.pressed.connect(_on_button_pressed)
+	_button.pressed.connect(_on_button_pressed)
 
 
 ## Sets the cards textures and it's value and suit based on this texture.
@@ -68,32 +70,32 @@ func equals(card: Card) -> bool:
 func facing(f: Facing) -> void:
 	match f:
 		Facing.UP:
-			face.modulate.a = 1.0
-			face.texture = front
+			_face.modulate.a = 1.0
+			_face.texture = front
 		Facing.DOWN:
-			face.modulate.a = 1.0
-			face.texture = back
+			_face.modulate.a = 1.0
+			_face.texture = back
 		Facing.HIDDEN:
-			face.modulate.a = 0.0
+			_face.modulate.a = 0.0
 
 
 func is_facing(f: Facing) -> bool:
 	match f:
 		Facing.UP:
-			return face.texture == front
+			return _face.texture == front
 		Facing.DOWN:
-			return face.texture == back
+			return _face.texture == back
 		Facing.HIDDEN:
-			return face.modulate.a == 0.0
+			return _face.modulate.a == 0.0
 	return false
 
 
 ## Turns the card over to it's other side.
 func flip() -> void:
-	if face.texture == front:
-		face.texture = back
+	if _face.texture == front:
+		_face.texture = back
 	else:
-		face.texture = front
+		_face.texture = front
 
 
 func _on_button_pressed() -> void:

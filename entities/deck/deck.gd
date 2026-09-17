@@ -1,6 +1,8 @@
+@icon ("res://addons/at-icons/control/database.svg")
 class_name Deck
 extends PanelContainer
-## This scene contains all the functionality of a deck of cards for the game.
+## This scene contains all the functionality of a deck of cards.
+##
 
 ## Signals for dealing cards to each player.
 signal deal(player_id: int, card: Card, facing: Card.Facing)
@@ -14,20 +16,21 @@ signal deck_selected()
 ## Array to hold all the card [Texture2D]s that make up the deck.
 @export var deck: Array[Texture2D]
 
-## TODO
+## Determines which way up the the [Card]s in the [Deck] are facing.
 @export var orientation: Card.Facing = Card.Facing.DOWN
 
 ## The [RandomNumberGenerator] used for shuffling the deck
 var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 
-@onready var top_card: Card = %TopCard
+@onready var _top_card: Card = %TopCard
+
 
 func _ready() -> void:
-	top_card.card_selected.connect(_on_deck_selected)
+	_top_card.card_selected.connect(_on_deck_selected)
 	_sync_deck_and_top_card()
 
 
-## Update the top card with the next card
+## Take card from the top of the [Deck].
 func pop_top() -> Card:
 	if deck.size() < 1:
 		return
@@ -42,7 +45,7 @@ func pop_top() -> Card:
 	return card
 
 
-## TODO
+## Add card to the top of the [Deck].
 func push_top(card: Card) -> void:
 	deck.push_front(card.front)
 	_sync_deck_and_top_card()
@@ -78,8 +81,8 @@ func _on_deck_selected(_card: Card) -> void:
 
 func _sync_deck_and_top_card() -> void:
 	if deck.size() < 1:
-		top_card.facing(Card.Facing.HIDDEN)
+		_top_card.facing(Card.Facing.HIDDEN)
 		return
 
-	top_card.initialise_card(deck[0])
-	top_card.facing(orientation)
+	_top_card.initialise_card(deck[0])
+	_top_card.facing(orientation)

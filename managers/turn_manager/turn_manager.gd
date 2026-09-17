@@ -1,24 +1,22 @@
+@icon ("res://addons/at-icons/node/arrows_clockwise.svg")
 class_name TurnManager
 extends Node
 ## This class controls the turns for the game.
 ##
 
+## Used to signal when its a new players turn and whose.
 signal new_current_player(id: int)
-
 
 ## The ID of each player, in order of turn direction.
 var players: Array[int]
-
-##
-var this_player_id: int = 1
 
 ## The ID of the player whose turn it is.
 var current_player_idx: int = 0
 
 
-## Returns true if it is the players turn.
-func my_turn() -> bool:
-	return this_player_id == players[current_player_idx]
+## Returns true if it is the player with ID [param id] turn.
+func is_turn(id: int) -> bool:
+	return id == players[current_player_idx]
 
 
 ## Randomise which players turn it is.

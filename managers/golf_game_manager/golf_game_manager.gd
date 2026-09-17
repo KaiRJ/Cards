@@ -1,6 +1,7 @@
+@icon ("res://addons/at-icons/node/golf_hole.svg")
 class_name GolfGameManager
 extends Node
-##
+## TODO
 
 enum Select {PLAYER_CARD, DECK_CARD, BIN_CARD}
 
@@ -16,7 +17,7 @@ enum Select {PLAYER_CARD, DECK_CARD, BIN_CARD}
 ## The bin [Deck] for the game.
 @export var bin: Deck
 
-##
+## Holds the player [Card] currently selected.
 var player_card: Card
 
 ## The order the player has selected cards. This is used to decide what to do.
@@ -39,7 +40,7 @@ func run_state_machine() -> void:
 		turn_complete = true
 
 	elif selection_order == [Select.DECK_CARD]:
-		deck.top_card.flip()
+		deck._top_card.flip()
 
 	elif selection_order == [Select.DECK_CARD, Select.PLAYER_CARD]:
 		bin.push_top(player_card)
@@ -59,6 +60,9 @@ func run_state_machine() -> void:
 		player_card.copy_from_card(temp_bin_card)
 		player_card.facing(Card.Facing.UP)
 		turn_complete = true
+
+	elif selection_order == [Select.BIN_CARD, Select.DECK_CARD]:
+		reset()
 
 	if turn_complete:
 		reset()
@@ -104,23 +108,22 @@ func select_bin() -> void:
 	run_state_machine()
 
 
-##
 func _on_player_card_selected(player_id: int, card_idx: int) -> void:
-	if not turn_manager.my_turn():
+	if not turn_manager.is_turn(GameData.this_player_id):
 		return
 
 	select_card.rpc(player_id, card_idx)
 
 
 func _on_deck_card_selected() -> void:
-	if not turn_manager.my_turn():
+	if not turn_manager.is_turn(GameData.this_player_id):
 		return
 
 	select_deck.rpc()
 
 
 func _on_bin_card_selected() -> void:
-	if not turn_manager.my_turn():
+	if not turn_manager.is_turn(GameData.this_player_id):
 		return
 
 	select_bin.rpc()

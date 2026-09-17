@@ -1,3 +1,4 @@
+@icon ("res://addons/at-icons/control/human.svg")
 class_name Player
 extends Control
 ## The player scene manages all [Card]s in their [member hand].
@@ -35,7 +36,7 @@ func _on_dealt_card(id: int, card: Card, orientation: Card.Facing) -> void:
 	if multiplayer.get_unique_id() == player_id:
 		card.card_selected.connect(_on_card_selected)
 	else:
-		card.button.hide()
+		card._button.hide()
 
 	card.facing(orientation)
 
