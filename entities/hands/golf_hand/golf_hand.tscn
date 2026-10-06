@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://byw1vnjftyam4"]
+
+[ext_resource type="Script" uid="uid://ccpd1xuyq8hbm" path="res://entities/hands/golf_hand/golf_hand.gd" id="1_lmo5m"]
+[ext_resource type="PackedScene" uid="uid://ccwpv05fjn3mr" path="res://entities/card/card.tscn" id="2_e3w6c"]
+
+[node name="GolfHand" type="GridContainer" unique_id=834974393]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -124.0
+offset_right = 88.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+columns = 3
+script = ExtResource("1_lmo5m")
+
+[node name="Card" parent="." unique_id=1980706411 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card2" parent="." unique_id=743659886 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card3" parent="." unique_id=165685902 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card4" parent="." unique_id=566524911 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card5" parent="." unique_id=1955792840 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card6" parent="." unique_id=525094370 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card7" parent="." unique_id=1058666536 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card8" parent="." unique_id=1656680568 instance=ExtResource("2_e3w6c")]
+layout_mode = 2
+
+[node name="Card9" parent="." unique_id=2111726736 instance=ExtResource("2_e3w6c")]
+layout_mode = 2

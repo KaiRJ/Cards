@@ -29,8 +29,13 @@ var players: Array[Player] = []
 var this_player_id: int
 
 
-## Spawn all the players in the correct order based on the player.
 func spawn_players(players_data: Dictionary[int, String]) -> void:
+	add_players_to_scene(players_data)
+	deal_initial_hands(players_data.keys())
+
+
+## Spawn all the players in the correct order based on the player.
+func add_players_to_scene(players_data: Dictionary[int, String]) -> void:
 	# get the scenes used for spawning the players
 	var n_players: int = len(players_data)
 	var player_scenes: Array[PackedScene] = _get_player_scenes(n_players)
@@ -47,6 +52,7 @@ func spawn_players(players_data: Dictionary[int, String]) -> void:
 		add_child(player)
 
 		# use % to loop back around the array
+		player.player_manager = self
 		var player_idx: int = (first_player_idx + i) % n_players
 		var player_id: int = player_ids[player_idx]
 		player.player_id = player_id
@@ -55,12 +61,22 @@ func spawn_players(players_data: Dictionary[int, String]) -> void:
 		deck.deal.connect(player._on_dealt_card)
 
 
+## Deal cards to each player for the golf game mode.
+func deal_initial_hands(player_ids: Array[int]) -> void:
+	# TODO: delay until after everything loaded to players see the dealing
+	for id: int in player_ids:
+		## TODO: be able to pass deal configuration to function
+		for _i: int in range(9):
+			deck.deal_card(id, true)
+
+
 ## TODO tidy function and write doc string
 func get_player_card(player_id: int, card_idx: int) -> Card:
 	for player: Player in players:
 		if player.player_id == player_id:
-			return player.cards[card_idx]
+			return player.hand.cards[card_idx]
 
+	# TODO: Push error
 	return
 
 

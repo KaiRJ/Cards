@@ -1,5 +1,5 @@
 @icon ("res://addons/at-icons/node/golf_hole.svg")
-class_name GolfGameManager
+class_name GolfManager
 extends Node
 ## TODO
 
@@ -27,8 +27,6 @@ var selection_order: Array[Select] = []
 ## Each time a game move is made this function
 @rpc("any_peer", "call_local", "reliable")
 func run_state_machine() -> void:
-	print(selection_order)
-
 	var turn_complete: bool = false
 
 	if selection_order == [Select.PLAYER_CARD]:

@@ -4,7 +4,7 @@ extends Control
 @onready var bin: Deck = %Bin
 @onready var player_manager: PlayerManager = %PlayerManager
 @onready var turn_manager: TurnManager = %TurnManager
-@onready var game_manager: GolfGameManager = %GolfGameManager
+@onready var game_manager: GolfManager = %GolfManager
 
 
 func _ready() -> void:
@@ -26,11 +26,6 @@ func _ready() -> void:
 	turn_manager.new_current_player.connect(set_label) # label for testing
 	turn_manager.players = GameData.players.keys()
 	turn_manager.randomise_turn()
-
-	# deal cards to each player
-	for id: int in GameData.players.keys():
-		for _i: int in range(9):
-			deck.deal_card(id, true)
 
 
 func set_label(id: int) -> void:
