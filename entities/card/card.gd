@@ -27,12 +27,14 @@ enum Facing {
 @export var back: Texture2D
 
 ## The suit of this card.
-var suit: Suit:
-	get: return suit
+var suit: Suit
 
 ## The value of this card.
-var value: int:
-	get: return value
+var value: int
+
+## Return the state the card is in.
+var facing: Facing:
+	get: return facing
 
 @onready var _face: TextureRect = %Face
 @onready var _button: Button = %Button
@@ -67,35 +69,28 @@ func equals(card: Card) -> bool:
 
 
 ## TODO
-func facing(f: Facing) -> void:
+func face(f: Facing) -> void:
+	facing  = f
 	match f:
 		Facing.UP:
 			_face.modulate.a = 1.0
 			_face.texture = front
+			_button.show()
 		Facing.DOWN:
 			_face.modulate.a = 1.0
 			_face.texture = back
+			_button.show()
 		Facing.HIDDEN:
 			_face.modulate.a = 0.0
-
-
-func is_facing(f: Facing) -> bool:
-	match f:
-		Facing.UP:
-			return _face.texture == front
-		Facing.DOWN:
-			return _face.texture == back
-		Facing.HIDDEN:
-			return _face.modulate.a == 0.0
-	return false
+			_button.hide()
 
 
 ## Turns the card over to it's other side.
 func flip() -> void:
-	if _face.texture == front:
-		_face.texture = back
+	if facing == Facing.UP:
+		face(Facing.DOWN)
 	else:
-		_face.texture = front
+		face(Facing.UP)
 
 
 func _on_button_pressed() -> void:

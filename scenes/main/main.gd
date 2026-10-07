@@ -27,6 +27,11 @@ func _ready() -> void:
 	turn_manager.players = GameData.players.keys()
 	turn_manager.randomise_turn()
 
+	# connect the game manager signals
+	game_manager.next_turn.connect(turn_manager.next_turn)
+	for player: Player in player_manager.players:
+		game_manager.next_turn.connect(player.hand.check_hand)
+
 
 func set_label(id: int) -> void:
 	var player_name: String = GameData.players[id]

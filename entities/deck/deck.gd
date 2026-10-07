@@ -81,8 +81,8 @@ func _on_deck_selected(_card: Card) -> void:
 
 func _sync_deck_and_top_card() -> void:
 	if deck.size() < 1:
-		_top_card.facing(Card.Facing.HIDDEN)
+		_top_card.face(Card.Facing.HIDDEN)
 		return
 
 	_top_card.initialise_card(deck[0])
-	_top_card.facing(orientation)
+	_top_card.face(orientation)

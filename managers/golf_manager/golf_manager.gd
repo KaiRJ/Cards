@@ -3,6 +3,9 @@ class_name GolfManager
 extends Node
 ## TODO
 
+## Signal for next turn.
+signal next_turn
+
 enum Select {PLAYER_CARD, DECK_CARD, BIN_CARD}
 
 ## The [TurnManager] for the game.
@@ -30,7 +33,7 @@ func run_state_machine() -> void:
 	var turn_complete: bool = false
 
 	if selection_order == [Select.PLAYER_CARD]:
-		if player_card.is_facing(Card.Facing.UP):
+		if player_card.facing == Card.Facing.UP:
 			reset()
 			return
 
@@ -44,7 +47,7 @@ func run_state_machine() -> void:
 		bin.push_top(player_card)
 		var deck_card: Card = deck.pop_top()
 		player_card.copy_from_card(deck_card)
-		player_card.facing(Card.Facing.UP)
+		player_card.face(Card.Facing.UP)
 		turn_complete = true
 
 	elif selection_order == [Select.DECK_CARD, Select.BIN_CARD]:
@@ -56,7 +59,7 @@ func run_state_machine() -> void:
 		var temp_bin_card: Card = bin.pop_top()
 		bin.push_top(player_card)
 		player_card.copy_from_card(temp_bin_card)
-		player_card.facing(Card.Facing.UP)
+		player_card.face(Card.Facing.UP)
 		turn_complete = true
 
 	elif selection_order == [Select.BIN_CARD, Select.DECK_CARD]:
@@ -64,7 +67,7 @@ func run_state_machine() -> void:
 
 	if turn_complete:
 		reset()
-		turn_manager.next_turn()
+		next_turn.emit()
 
 
 func reset() -> void:
