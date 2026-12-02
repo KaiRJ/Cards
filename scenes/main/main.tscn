@@ -5,6 +5,59 @@
 [ext_resource type="PackedScene" uid="uid://q5bk4pws06q0" path="res://managers/golf_manager/golf_manager.tscn" id="2_ow5a4"]
 [ext_resource type="PackedScene" uid="uid://cywul05fjnrny" path="res://managers/turn_manager/turn_manager.tscn" id="3_ow5a4"]
 [ext_resource type="PackedScene" uid="uid://c0te8034o5i1q" path="res://entities/deck/deck.tscn" id="4_hujxm"]
+[ext_resource type="PackedScene" uid="uid://bag5xbvghlucm" path="res://managers/end_game_manager/end_game_manager.tscn" id="5_vyrcm"]
+[ext_resource type="Texture2D" uid="uid://5ginn1s26rxy" path="res://entities/deck/cards/C1.png" id="6_7ahn0"]
+[ext_resource type="Texture2D" uid="uid://dhpo308ydmxh4" path="res://entities/deck/cards/C2.png" id="7_vyrcm"]
+[ext_resource type="Texture2D" uid="uid://nvrgclo2ifs6" path="res://entities/deck/cards/C3.png" id="8_3ql0k"]
+[ext_resource type="Texture2D" uid="uid://bwoqx11mbtb6v" path="res://entities/deck/cards/D1.png" id="9_8biwb"]
+[ext_resource type="Texture2D" uid="uid://b0wel1wfritkf" path="res://entities/deck/cards/C4.png" id="10_m0t6v"]
+[ext_resource type="Texture2D" uid="uid://bpgd3guquw1vv" path="res://entities/deck/cards/C5.png" id="11_axmsw"]
+[ext_resource type="Texture2D" uid="uid://k0wvv4kovuns" path="res://entities/deck/cards/H1.png" id="12_0fdjx"]
+[ext_resource type="Texture2D" uid="uid://f8x2v2sqy7a0" path="res://entities/deck/cards/C6.png" id="13_ky173"]
+[ext_resource type="Texture2D" uid="uid://camnnnk71sb7y" path="res://entities/deck/cards/C7.png" id="14_scupx"]
+[ext_resource type="Texture2D" uid="uid://cf0qjep67hymn" path="res://entities/deck/cards/S1.png" id="15_62gx1"]
+[ext_resource type="Texture2D" uid="uid://bdmjnj63s3fp" path="res://entities/deck/cards/C8.png" id="16_ae8n2"]
+[ext_resource type="Texture2D" uid="uid://crxtijceo0a3l" path="res://entities/deck/cards/C9.png" id="17_obdhw"]
+[ext_resource type="Texture2D" uid="uid://cdlwowarljxao" path="res://entities/deck/cards/CJ.png" id="18_budmp"]
+[ext_resource type="Texture2D" uid="uid://kjsliijxkass" path="res://entities/deck/cards/CK.png" id="19_32ji7"]
+[ext_resource type="Texture2D" uid="uid://bhjkch8iuvibb" path="res://entities/deck/cards/CQ.png" id="20_sveqe"]
+[ext_resource type="Texture2D" uid="uid://mjvkpkjd7mrm" path="res://entities/deck/cards/CT.png" id="21_lakrh"]
+[ext_resource type="Texture2D" uid="uid://baslwh7ii1dur" path="res://entities/deck/cards/D2.png" id="22_2dp8j"]
+[ext_resource type="Texture2D" uid="uid://b13vovxl1ge7l" path="res://entities/deck/cards/D3.png" id="23_t1gen"]
+[ext_resource type="Texture2D" uid="uid://bb27carnq0y7" path="res://entities/deck/cards/D4.png" id="24_1k25q"]
+[ext_resource type="Texture2D" uid="uid://cquxjobcbjys3" path="res://entities/deck/cards/D5.png" id="25_sstbq"]
+[ext_resource type="Texture2D" uid="uid://dcn18eqpadhv" path="res://entities/deck/cards/D6.png" id="26_h4pvl"]
+[ext_resource type="Texture2D" uid="uid://dg70ianpwtb0f" path="res://entities/deck/cards/D7.png" id="27_tkyn8"]
+[ext_resource type="Texture2D" uid="uid://cpiaeibgra5we" path="res://entities/deck/cards/D8.png" id="28_6ft7t"]
+[ext_resource type="Texture2D" uid="uid://r14i3wcc6tpw" path="res://entities/deck/cards/D9.png" id="29_h325i"]
+[ext_resource type="Texture2D" uid="uid://cwkdo36kcjjvj" path="res://entities/deck/cards/DJ.png" id="30_umklk"]
+[ext_resource type="Texture2D" uid="uid://qciwru242uap" path="res://entities/deck/cards/DK.png" id="31_5deua"]
+[ext_resource type="Texture2D" uid="uid://cdle4skrvo8w7" path="res://entities/deck/cards/DQ.png" id="32_7hhev"]
+[ext_resource type="Texture2D" uid="uid://bsmsqxhqe0v7i" path="res://entities/deck/cards/DT.png" id="33_ia3vs"]
+[ext_resource type="Texture2D" uid="uid://rgap7u6aersx" path="res://entities/deck/cards/H2.png" id="34_xrgom"]
+[ext_resource type="Texture2D" uid="uid://dv7rnutv4ylr8" path="res://entities/deck/cards/H3.png" id="35_5biqi"]
+[ext_resource type="Texture2D" uid="uid://duoklqw8fy6jf" path="res://entities/deck/cards/H4.png" id="36_23bmo"]
+[ext_resource type="Texture2D" uid="uid://coduyfbax637m" path="res://entities/deck/cards/H5.png" id="37_1p6ov"]
+[ext_resource type="Texture2D" uid="uid://e5jrti2icuiy" path="res://entities/deck/cards/H6.png" id="38_wy6v6"]
+[ext_resource type="Texture2D" uid="uid://ciri8hw0p43g8" path="res://entities/deck/cards/H7.png" id="39_5x6b6"]
+[ext_resource type="Texture2D" uid="uid://dpx8uur0a1e6y" path="res://entities/deck/cards/H8.png" id="40_2conb"]
+[ext_resource type="Texture2D" uid="uid://ckjw6jgx2yiff" path="res://entities/deck/cards/H9.png" id="41_flbmi"]
+[ext_resource type="Texture2D" uid="uid://dxrkrl88us3t8" path="res://entities/deck/cards/HJ.png" id="42_yv2hd"]
+[ext_resource type="Texture2D" uid="uid://dcodko1j8rkp2" path="res://entities/deck/cards/HK.png" id="43_0jr6o"]
+[ext_resource type="Texture2D" uid="uid://c08tdl245224s" path="res://entities/deck/cards/HQ.png" id="44_g0u4x"]
+[ext_resource type="Texture2D" uid="uid://vyv3pi605px5" path="res://entities/deck/cards/HT.png" id="45_vp4ig"]
+[ext_resource type="Texture2D" uid="uid://dat58m7xl8dak" path="res://entities/deck/cards/J0.png" id="46_6g21x"]
+[ext_resource type="Texture2D" uid="uid://cwslrra64namr" path="res://entities/deck/cards/S2.png" id="47_pbub2"]
+[ext_resource type="Texture2D" uid="uid://byvhlwt4hedcp" path="res://entities/deck/cards/S3.png" id="48_4lu8e"]
+[ext_resource type="Texture2D" uid="uid://suvkvskaikf" path="res://entities/deck/cards/S4.png" id="49_r6waj"]
+[ext_resource type="Texture2D" uid="uid://dfq7b8u7lkik8" path="res://entities/deck/cards/S5.png" id="50_kwrw7"]
+[ext_resource type="Texture2D" uid="uid://bfnn1urrm238p" path="res://entities/deck/cards/S6.png" id="51_6sdbs"]
+[ext_resource type="Texture2D" uid="uid://cibefo3krjtbm" path="res://entities/deck/cards/S7.png" id="52_j0t2p"]
+[ext_resource type="Texture2D" uid="uid://b5idgsfbaog1p" path="res://entities/deck/cards/S8.png" id="53_xjab8"]
+[ext_resource type="Texture2D" uid="uid://dcx1wgrv8nbvx" path="res://entities/deck/cards/S9.png" id="54_g4cdx"]
+[ext_resource type="Texture2D" uid="uid://cf4ropp6j5xpm" path="res://entities/deck/cards/SJ.png" id="55_d3qcv"]
+[ext_resource type="Texture2D" uid="uid://bfbldeo3fq652" path="res://entities/deck/cards/SK.png" id="56_a0y80"]
+[ext_resource type="Texture2D" uid="uid://bh34iqtxxa61h" path="res://entities/deck/cards/SQ.png" id="57_w1wof"]
 
 [node name="main" type="Control" unique_id=1777900211]
 layout_mode = 3
@@ -16,19 +69,21 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_l3cfh")
 
-[node name="GolfManager" parent="." unique_id=222208509 node_paths=PackedStringArray("turn_manager", "player_manager", "deck", "bin") instance=ExtResource("2_ow5a4")]
-unique_name_in_owner = true
-turn_manager = NodePath("../TurnManager")
+[node name="PlayerManager" parent="." unique_id=2110246588 node_paths=PackedStringArray("deck") instance=ExtResource("2_6q06x")]
+deck = NodePath("../VBoxContainer/GameDecks/Deck")
+
+[node name="GolfManager" parent="." unique_id=222208509 node_paths=PackedStringArray("player_manager", "turn_manager", "end_gamme_manager", "deck", "bin") instance=ExtResource("2_ow5a4")]
 player_manager = NodePath("../PlayerManager")
+turn_manager = NodePath("../TurnManager")
+end_gamme_manager = NodePath("../EndGameManager")
 deck = NodePath("../VBoxContainer/GameDecks/Deck")
 bin = NodePath("../VBoxContainer/GameDecks/Bin")
 
 [node name="TurnManager" parent="." unique_id=38019838 instance=ExtResource("3_ow5a4")]
-unique_name_in_owner = true
 
-[node name="PlayerManager" parent="." unique_id=2110246588 node_paths=PackedStringArray("deck") instance=ExtResource("2_6q06x")]
-unique_name_in_owner = true
-deck = NodePath("../VBoxContainer/GameDecks/Deck")
+[node name="EndGameManager" parent="." unique_id=531399086 node_paths=PackedStringArray("player_manager", "turn_manager") instance=ExtResource("5_vyrcm")]
+player_manager = NodePath("../PlayerManager")
+turn_manager = NodePath("../TurnManager")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=901466272]
 layout_mode = 1
@@ -56,6 +111,7 @@ layout_mode = 2
 [node name="Deck" parent="VBoxContainer/GameDecks" unique_id=368494132 instance=ExtResource("4_hujxm")]
 unique_name_in_owner = true
 layout_mode = 2
+deck = Array[Texture2D]([ExtResource("6_7ahn0"), ExtResource("7_vyrcm"), ExtResource("8_3ql0k"), ExtResource("9_8biwb"), ExtResource("10_m0t6v"), ExtResource("11_axmsw"), ExtResource("12_0fdjx"), ExtResource("13_ky173"), ExtResource("14_scupx"), ExtResource("15_62gx1"), ExtResource("16_ae8n2"), ExtResource("17_obdhw"), ExtResource("18_budmp"), ExtResource("19_32ji7"), ExtResource("20_sveqe"), ExtResource("21_lakrh"), ExtResource("22_2dp8j"), ExtResource("23_t1gen"), ExtResource("24_1k25q"), ExtResource("25_sstbq"), ExtResource("26_h4pvl"), ExtResource("27_tkyn8"), ExtResource("28_6ft7t"), ExtResource("29_h325i"), ExtResource("30_umklk"), ExtResource("31_5deua"), ExtResource("32_7hhev"), ExtResource("33_ia3vs"), ExtResource("34_xrgom"), ExtResource("35_5biqi"), ExtResource("36_23bmo"), ExtResource("37_1p6ov"), ExtResource("38_wy6v6"), ExtResource("39_5x6b6"), ExtResource("40_2conb"), ExtResource("41_flbmi"), ExtResource("42_yv2hd"), ExtResource("43_0jr6o"), ExtResource("44_g0u4x"), ExtResource("45_vp4ig"), ExtResource("46_6g21x"), ExtResource("47_pbub2"), ExtResource("48_4lu8e"), ExtResource("49_r6waj"), ExtResource("50_kwrw7"), ExtResource("51_6sdbs"), ExtResource("52_j0t2p"), ExtResource("53_xjab8"), ExtResource("54_g4cdx"), ExtResource("55_d3qcv"), ExtResource("56_a0y80"), ExtResource("57_w1wof")])
 
 [node name="Bin" parent="VBoxContainer/GameDecks" unique_id=36220700 instance=ExtResource("4_hujxm")]
 unique_name_in_owner = true

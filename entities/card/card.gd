@@ -68,7 +68,7 @@ func equals(card: Card) -> bool:
 	return (self.front == card.front) and (self.back == card.back)
 
 
-## TODO
+## Put this [Card] in the correct [enum Facing] orientation.
 func face(f: Facing) -> void:
 	facing  = f
 	match f:
@@ -119,6 +119,6 @@ func _get_card_value() -> int:
 	if (value_id == "T"): return 10
 	if (value_id == "J"): return 10
 	if (value_id == "Q"): return 10
-	if (value_id == "K"): return 10
+	if (value_id == "K"): return 0
 
 	return value_id.to_int()

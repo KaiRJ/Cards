@@ -23,7 +23,7 @@ func _ready() -> void:
 
 
 ## Changes the scene to the game scene.
-# TODO this could be in own scene and wrapped with scene transitions. I defs seen this in a youtube video
+# TODO: This could be in own scene and wrapped with scene transitions.
 @rpc("any_peer", "call_local")
 func change_scene() -> void:
 	get_tree().change_scene_to_packed(game_scene)
@@ -47,7 +47,7 @@ func _on_host_button_pressed() -> void:
 	join_button.hide()
 	name_entry.hide()
 	start_button.show()
-	title_label.text = "Start game when ready..." # TODO add how many players (connect to on peer connected signal)
+	title_label.text = "Start game when ready..." # TODO: Add how many players (connect to on peer connected signal)
 
 
 func _on_join_button_pressed() -> void:

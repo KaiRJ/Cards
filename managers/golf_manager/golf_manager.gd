@@ -1,33 +1,40 @@
 @icon ("res://addons/at-icons/node/golf_hole.svg")
 class_name GolfManager
 extends Node
-## TODO
+## Manages the core gameplay logic for Golf, including card selection,
+## executing player moves, and advancing turns.
 
-## Signal for next turn.
+## Emitted when the current player's turn is complete.
 signal next_turn
 
+## The different types of cards that can be selected during a turn.
 enum Select {PLAYER_CARD, DECK_CARD, BIN_CARD}
 
-## The [TurnManager] for the game.
-@export var turn_manager: TurnManager
-
-## The [PlayerManager] for the game.
+## The [PlayerManager] for this game.
 @export var player_manager: PlayerManager
 
-## The [Deck] for the game.
+## The [TurnManager] for this game.
+@export var turn_manager: TurnManager
+
+## The [EndGameManager] for this game.
+@export var end_gamme_manager: EndGameManager
+
+## The [Deck] for this game.
 @export var deck: Deck
 
-## The bin [Deck] for the game.
+## The bin [Deck] for this game.
 @export var bin: Deck
 
-## Holds the player [Card] currently selected.
+## The [Card] currently selected from a player's hand.
 var player_card: Card
 
-## The order the player has selected cards. This is used to decide what to do.
+## Records the order in which cards are selected during a turn.
+## Used to determine which game action to perform.
 var selection_order: Array[Select] = []
 
 
-## Each time a game move is made this function
+## Executes the game action determined by [member selection_order].
+## Advances to the next turn if the action completes the current turn.
 @rpc("any_peer", "call_local", "reliable")
 func run_state_machine() -> void:
 	var turn_complete: bool = false
@@ -70,12 +77,15 @@ func run_state_machine() -> void:
 		next_turn.emit()
 
 
+## Clears the current card selection and resets the selection order.
 func reset() -> void:
 	player_card = null
 	selection_order = []
 
 
-## TODO
+## Selects a card from a player's hand and processes the resulting game action.
+## [param player_id] identifies the player.
+## [param card_idx] specifies the index of the card in their hand.
 @rpc("any_peer", "call_local", "reliable")
 func select_card(player_id: int, card_idx: int) -> void:
 	# can only select one card at a time
@@ -87,7 +97,7 @@ func select_card(player_id: int, card_idx: int) -> void:
 	run_state_machine()
 
 
-## TODO
+## Selects the top card of the deck and processes the resulting game action.
 @rpc("any_peer", "call_local", "reliable")
 func select_deck() -> void:
 	if deck.deck.is_empty():
@@ -97,7 +107,8 @@ func select_deck() -> void:
 	run_state_machine()
 
 
-## TODO
+## Selects the top card of the bin and processes the resulting game action.
+## Selecting the bin again cancels the selection.
 @rpc("any_peer", "call_local", "reliable")
 func select_bin() -> void:
 	# unselect bin card
@@ -111,6 +122,7 @@ func select_bin() -> void:
 
 func _on_player_card_selected(player_id: int, card_idx: int) -> void:
 	if not turn_manager.is_turn(GameData.this_player_id):
+		print()
 		return
 
 	select_card.rpc(player_id, card_idx)

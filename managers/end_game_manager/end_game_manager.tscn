@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bag5xbvghlucm"]
+
+[ext_resource type="Script" uid="uid://5gee7sw28yxl" path="res://managers/end_game_manager/end_game_manager.gd" id="1_ulywr"]
+
+[node name="EndGameManager" type="Node" unique_id=531399086]
+script = ExtResource("1_ulywr")

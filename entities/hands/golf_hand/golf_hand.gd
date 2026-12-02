@@ -2,6 +2,9 @@
 class_name GolfHand
 extends GridContainer
 
+## Used to signal that this [GolfHand] is in an end game state.
+signal entered_game_over_state
+
 ## [Array] to hold all [Card]s in a hand.
 var cards: Array[Card] = []
 
@@ -12,15 +15,15 @@ func _ready() -> void:
 		card.queue_free()
 
 
-## TODO
+## Add [Card] to hand in a specific orientation.
 func add_card(card: Card, orientation: Card.Facing) -> void:
 	cards.append(card)
 	self.add_child(card)
 	card.face(orientation)
 
 
-## TODO
-func check_hand() -> void:
+## Remove [Card]s in column if all are of same value.
+func check_for_full_column() -> void:
 	var rows: int = ceil(float(len(cards)) / float(self.columns))
 	for col: int in range(self.columns):
 		var cards_in_row: Array[Card] = []
@@ -42,3 +45,21 @@ func check_hand() -> void:
 		if all_equal:
 			for card: Card in cards_in_row:
 				card.face(Card.Facing.HIDDEN)
+
+
+## Check if this player has revealed all their [Card]s, signalling the end game.
+func check_for_end_game() -> void:
+	for card: Card in cards:
+		if card.facing == Card.Facing.DOWN:
+			return
+	entered_game_over_state.emit()
+
+
+## Get the total score of this hand.
+func get_score() -> int:
+	var score: int = 0
+	for card: Card in cards:
+		if card.facing != card.Facing.HIDDEN:
+			card.face(card.Facing.UP)
+			score += card.value
+	return score

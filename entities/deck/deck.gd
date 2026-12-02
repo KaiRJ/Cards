@@ -28,6 +28,7 @@ var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func _ready() -> void:
 	_top_card.card_selected.connect(_on_deck_selected)
 	_sync_deck_and_top_card()
+	_top_card._button.show()
 
 
 ## Take card from the top of the [Deck].
